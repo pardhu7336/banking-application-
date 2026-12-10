@@ -47,5 +47,18 @@ async function sendRegistrationEmail(to, name) {
   await sendEmail(to, subject, text, html);
 }
 
+async function sendTransactionEmail(to, name, transactionDetails) {
+  const subject = 'Transaction Confirmation';
+  const text = `Hello ${name},\n\nYour transaction has been processed successfully.\n\nTransaction Details:\n${transactionDetails}\n\nBest regards,\nThe Banking App Team`;
+  const html = `<p>Hello ${name},</p><p>Your transaction has been processed successfully.</p><p>Transaction Details:<br>${transactionDetails}</p><p>Best regards,<br>The Banking App Team</p>`;
+  await sendEmail(to, subject, text, html);
+}
 
-module.exports = { sendEmail, sendRegistrationEmail, transporter };
+async function sendTransactionFailureEmail(to, name, transactionDetails) {
+  const subject = 'Transaction Failed';
+  const text = `Hello ${name},\n\nUnfortunately, your transaction could not be processed.\n\nTransaction Details:\n${transactionDetails}\n\nPlease try again or contact support for assistance.\n\nBest regards,\nThe Banking App Team`;
+  const html = `<p>Hello ${name},</p><p>Unfortunately, your transaction could not be processed.</p><p>Transaction Details:<br>${transactionDetails}</p><p>Please try again or contact support for assistance.</p><p>Best regards,<br>The Banking App Team</p>`;
+  await sendEmail(to, subject, text, html);
+}
+
+module.exports = { sendEmail, sendRegistrationEmail, sendTransactionEmail, sendTransactionFailureEmail, transporter };
