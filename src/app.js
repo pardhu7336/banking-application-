@@ -13,6 +13,9 @@ app.use(express.json());
 
 app.use(cookieParser());
 
+app.get("/", (req, res) => {
+    res.send("Ledger Service is up and running")
+})
 app.use("/api/auth",authRoutes);
 app.use("/api/accounts",accountRoutes);
 app.use("/api/transactions",transactionRoutes);
